@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Belle Full Deck</title>
+    <!-- Tailwind “browser” build (no build step) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Your custom CSS (colors, font) -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+
+  <body
+    class="bg-[var(--Rose-100)] flex flex-col sm:items-start p-[25px] sm:p-[72px] gap-[30px] sm:grid sm:grid-cols-[3fr_1.5fr]"
+  >
+    <section
+      class="mx-auto w-full flex flex-col items-start justify-start gap-[30px]"
+    >
+      <h2 class="font-bold text-[40px] text-[var(--Rose-900)]">Desserts</h2>
+
+      <!-- ──────────────── PRODUCT GRID ──────────────── -->
+      <!-- We keep exactly ONE “template” product-item (class=”product‐template”) -->
+      <div
+        class="product-grid flex flex-col items-start gap-[24px] sm:grid sm:grid-cols-3"
+      >
+        <div
+          class="product-item hidden flex flex-col items-start gap-[35px]"
+          data-index="-1"
+        >
+          <div class="relative w-full">
+            <!-- Mobile image (will get its src from JS) -->
+            <img
+              data-mobile-img
+              src=""
+              alt=""
+              class="rounded-xl sm:hidden w-full"
+            />
+
+            <!-- Desktop image (will get its src from JS) -->
+            <img
+              data-desktop-img
+              src=""
+              alt=""
+              class="rounded-xl hidden sm:block w-full"
+            />
+
+            <!-- Add‐to‐Cart button (static structure; JS does event wiring) -->
+            <div
+              class="add-to bg-[var(--Rose-50)] flex items-center justify-center gap-2 py-2.5 w-[160px] border border-[var(--Rose-400)] rounded-3xl absolute bottom-[-21.5px] left-[24%] right-[24%] cursor-pointer sm:left-[18%] sm:right-[18%]"
+              tabindex="0"
+            >
+              <img
+                src="/assets/images/icon-add-to-cart.svg"
+                alt="Add to cart icon"
+              />
+              <a
+                href="#"
+                class="text-[14px] font-semibold text-[var(--Rose-900)]"
+                >Add to Cart</a
+              >
+            </div>
+          </div>
+          <div>
+            <h4
+              data-category
+              class="text-[14px] text-[var(--Rose-300)] font-normal"
+            >
+              <!-- category injected by JS -->
+            </h4>
+            <p data-name class="font-semibold text-[var(--Rose-900)]">
+              <!-- name injected by JS -->
+            </p>
+            <h3 data-price class="font-semibold text-[var(--Red)]">
+              <!-- price injected by JS -->
+            </h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────── CART SECTION ──────────────── -->
+    <div>
+      <!-- EMPTY‐CART view (shown when nothing in cart) -->
+      <div
+        class="cart bg-[var(--Rose-50)] rounded-xl px-[20px] pt-[25px] pb-[32px] sm:pt-[30px] sm:pb-[40px] flex flex-col gap-7 w-full"
+      >
+        <h3 class="text-[24px] font-bold text-[var(--Red)]">Your Cart (0)</h3>
+
+        <div class="flex flex-col items-center gap-3 sm:gap-5">
+          <img
+            src="/assets/images/illustration-empty-cart.svg"
+            alt="Empty cart illustration"
+          />
+
+          <h4 class="text-[14px] font-semibold text-[var(--Rose-400)]">
+            Your added items will appear here
+          </h4>
+        </div>
+      </div>
+
+      <!-- FILLED‐CART view (initially hidden by JS) -->
+      <div
+        class="cart-fill bg-[var(--Rose-50)] rounded-xl p-[20px] flex flex-col gap-1 w-full hidden"
+      >
+        <h3 class="text-[24px] font-bold text-[var(--Red)]">Your Cart (0)</h3>
+
+        <!-- JS will inject all line‐items here -->
+        <div></div>
+
+        <!-- Order Total -->
+        <div class="flex items-center justify-between py-4">
+          <p class="text-[14px] font-normal text-[var(--Rose-900)]">
+            Order Total
+          </p>
+          <h2 class="grand-t text-[24px] font-bold text-[var(--Rose-900)]">
+            $0.00
+          </h2>
+        </div>
+
+        <!-- Carbon‐neutral note (static) -->
+        <div
+          class="flex items-center justify-center gap-2 p-3 bg-[var(--Rose-100)] rounded-xl"
+        >
+          <img
+            src="/assets/images/icon-carbon-neutral.svg"
+            alt="Carbon neutral icon"
+          />
+          <p class="text-[14px] font-normal text-[var(--Rose-900)]">
+            This is a <span class="font-semibold">carbon-neutral</span>
+            delivery
+          </p>
+        </div>
+
+        <!-- Confirm Order button -->
+        <button
+          class="py-3 font-semibold text-[var(--Rose-50)] bg-[var(--Red)] rounded-full mt-4.5"
+        >
+          Confirm Order
+        </button>
+      </div>
+    </div>
+
+    <!-- ──────────────── ORDER CONFIRMATION MODAL ──────────────── -->
+    <div
+      class="modal-desk bg-[var(--Rose-50)] rounded-xl sm:p-[30px] flex flex-col gap-1 max-w-[520px] w-full p-5 hidden"
+    >
+      <div class="flex flex-col items-start gap-3 mb-5">
+        <img
+          src="/assets/images/icon-order-confirmed.svg"
+          alt="Order confirmed icon"
+        />
+        <div>
+          <h3 class="text-[38px] font-bold text-[var(--Rose-900)]">
+            Order Confirmed
+          </h3>
+          <p class="text-[14px] font-semibold text-[var(--Rose-500)]">
+            We hope you enjoy your food!
+          </p>
+        </div>
+      </div>
+
+      <!-- THIS is where JS will inject lines -->
+      <div class="p-4 bg-[var(--Rose-100)] rounded-xl">
+        <!-- JS will inject the items’ thumbnails, names, quantities, and line‐totals here -->
+      </div>
+
+      <button
+        class="py-3 font-semibold text-[var(--Rose-50)] bg-[var(--Red)] rounded-full mt-5"
+      >
+        Start New Order
+      </button>
+    </div>
+
+    <!-- ──────────────── MAIN SCRIPT ──────────────── -->
+    <script src="/main.js"></script>
+  </body>
+</html>
